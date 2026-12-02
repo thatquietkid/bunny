@@ -1,0 +1,47 @@
+.island-preview {
+  width: min(100%, 436px);
+  color: #f2e8d5;
+}
+
+.island-preview__title {
+  margin: 0 0 9px;
+  color: rgb(242 232 213 / 64%);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.island-preview__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.island-preview__button {
+  border: 1px solid rgb(242 232 213 / 16%);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: rgb(242 232 213 / 76%);
+  background: rgb(242 232 213 / 4%);
+  cursor: pointer;
+  font-size: 0.76rem;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.island-preview__button:hover,
+.island-preview__button[aria-pressed="true"] {
+  border-color: #7da6ff;
+  color: #f2e8d5;
+  background: rgb(125 166 255 / 14%);
+}
+
+.island-preview__button:focus-visible {
+  outline: 2px solid #7da6ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island-preview__button {
+    transition: none;
+  }
+}

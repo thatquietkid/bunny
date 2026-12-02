@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-approve-action"
+description = "Enables the approve_action command without any pre-configured scope."
+commands.allow = ["approve_action"]
+
+[[permission]]
+identifier = "deny-approve-action"
+description = "Denies the approve_action command without any pre-configured scope."
+commands.deny = ["approve_action"]

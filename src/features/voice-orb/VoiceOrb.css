@@ -1,0 +1,63 @@
+.voice-orb {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.voice-orb:focus-visible {
+  outline: 2px solid #7da6ff;
+  outline-offset: 3px;
+}
+
+.voice-orb:disabled {
+  cursor: default;
+}
+
+.voice-orb__canvas {
+  position: absolute;
+  inset: -7px;
+  z-index: 1;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  pointer-events: none;
+}
+
+.voice-orb__fallback {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff8ea 0 11%, #f2e8d5 38%, #7da6ff 100%);
+  box-shadow: 0 0 14px rgb(125 166 255 / 52%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.voice-orb[data-active="true"] .voice-orb__fallback {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgb(125 166 255 / 74%);
+}
+
+.voice-orb:not(:disabled):hover .voice-orb__fallback {
+  transform: scale(1.12);
+}
+
+.voice-orb:not(:disabled):active .voice-orb__fallback {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-orb__fallback {
+    transition: none;
+  }
+}

@@ -1,0 +1,19 @@
+[package]
+name = "audio-engine"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "audio_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "audio-engine"
+path = "src/main.rs"
+
+[dependencies]
+audioadapter-buffers = "5.2.0"
+cpal = "0.15"
+hound = "3.5.1"
+rtrb = "0.4"
+rubato = "5.0.1"

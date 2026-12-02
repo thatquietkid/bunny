@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+.env
+.env.*
+!.env.example
+**/target/
+.laya-artifacts/
+.review-target/
+.laya-artifacts.zip
+artifacts/
+*.pfx
+life-inbox/
+.vscode/
+package-lock.json
+prd.md

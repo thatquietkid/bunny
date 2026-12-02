@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capabilities required by Island's pill and settings windows.",
+  "windows": ["main", "settings"],
+  "permissions": [
+    "allow-session-status",
+    "allow-get-diagnostics",
+    "allow-demo-transcript",
+    "allow-approve-action",
+    "allow-reject-action",
+    "allow-set-demo-layout",
+    "allow-get-settings",
+    "allow-save-settings",
+    "allow-test-connection",
+    "allow-microphone-status",
+    "allow-open-help-url",
+    "allow-hide-settings-window",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-set-size",
+    "core:window:allow-start-dragging"
+  ]
+}

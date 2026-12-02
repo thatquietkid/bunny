@@ -1,0 +1,17 @@
+[package]
+name = "laya-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Island intent classification (Laya decision engine, PRD FR-4)"
+
+# serde_json: LibLayaX takes and returns JSON across the C boundary.
+# libloading: laya.dll is loaded at RUNTIME, not linked. Linking it would mean
+#   every teammate needs laya.lib present just to compile src-tauri; this way a
+#   missing DLL is a clear startup error instead of a broken build.
+[dependencies]
+serde_json = "1"
+libloading = "0.8"
+
+[[bin]]
+name = "laya-probe"
+path = "src/main.rs"

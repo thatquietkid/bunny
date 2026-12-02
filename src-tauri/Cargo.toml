@@ -1,0 +1,59 @@
+[package]
+name = "island"
+version = "0.1.0"
+description = "Island desktop assistant"
+authors = ["Island"]
+edition = "2021"
+
+[lib]
+name = "island_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dotenvy = "0.15"
+tauri-plugin-global-shortcut = "2.4.1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+audio-engine = { path = "../audio-engine" }
+stt-protocol = { path = "../stt-protocol" }
+laya-engine = { path = "../laya-engine" }
+cpal = "0.15"
+rtrb = "0.4"
+rubato = "5.0.1"
+regex = "1.13.1"
+rusqlite = { version = "0.41.0", features = ["bundled"] }
+strsim = "0.11"
+arboard = "3.7.0"
+base64 = "0.22"
+reqwest = { version = "0.13.5", features = ["json", "multipart", "stream"] }
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
+windows-future = "0.3"
